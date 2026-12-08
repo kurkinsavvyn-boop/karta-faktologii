@@ -3,8 +3,8 @@
 <style>
 :root{font:16px/1.55 system-ui,sans-serif;color:#2c2321;background:#f6f3ef;--red:#982525;--line:#e1d9d0}*{box-sizing:border-box}body{margin:0;border-top:5px solid var(--red)}main{width:min(860px,calc(100% - 32px));margin:auto;padding:40px 0}h1,h2,h3{font-family:Georgia,serif;line-height:1.18}h1{font-size:clamp(2.4rem,7vw,4rem);color:var(--red);font-weight:500;margin:0}h2,h3{margin:0 0 12px}h3{font-size:1.25rem}p{margin:6px 0}.muted{color:#675b55}.toolbar,.score{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.toolbar{justify-content:space-between;border-block:1px solid var(--line);margin:24px 0 16px;padding:12px 0}button,.button{display:inline-block;border:0;border-radius:999px;background:var(--red);color:white;padding:9px 17px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}button:hover,.button:hover{background:#761d1d}:focus-visible{outline:3px solid #386499;outline-offset:3px}article,.matching,#results{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(15px,4vw,24px);margin:0 0 12px;scroll-margin-top:12px}.matching article{border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0 0;margin:14px 0 0}.meta{color:var(--red);font-size:.82rem;font-weight:650;margin-bottom:6px}fieldset{border:0;margin:0 0 12px;padding:0;min-width:0}.choice{display:flex;align-items:baseline;gap:8px;padding:9px 11px;margin:6px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer}.choice:has(input:checked){border-color:var(--red);background:#fcf0ed}input[type=radio]{accent-color:var(--red);flex:none}textarea,select{font:inherit;color:inherit;width:100%;display:block;border:1px solid #ab9f96;border-radius:8px;background:white;padding:9px 10px;margin-top:6px}textarea{resize:vertical;min-height:68px}.feedback,.count{border-radius:8px;padding:8px 12px}.feedback{margin-top:10px}.good{color:#1c6043;background:#eaf5ee}.bad{color:#932a2a;background:#faecea}#results{margin-top:26px}#review{padding:0;list-style:none}#review li{margin:6px 0;padding:6px 10px;border-radius:6px}#review a{color:inherit;text-underline-offset:3px}
 .seminar-picker{display:block;width:min(100%,340px);margin-top:18px;font-weight:600}.seminar-picker select{margin-top:5px;font-weight:400}
-</style>
-<main><header><h1 id="title" tabindex="-1">Карта фактологии</h1><p class="muted">1 семестр</p><label class="seminar-picker" for="seminar">Семинар<select id="seminar"><option value="1">1-й семинар</option><option value="2">2-й семинар · 1–2</option><option value="3">3-й семинар · 1–3</option><option value="4">4-й семинар · 1–4</option><option value="5">5-й семинар · 1–5</option><option value="6" selected>6-й семинар · 1–6</option></select></label></header><div class="toolbar"><span id="progress" aria-live="polite"></span><div><a class="button" href="#results">К результатам</a> <button id="change">Другой вариант</button></div></div><div id="questions"></div><section id="results"><h2>Результаты</h2><div id="score" class="score" aria-live="polite"></div><ul id="review"></ul><button id="again">Другой вариант</button></section></main>
+.study{margin:28px 0 34px}.study>h2{font-size:1.9rem;margin-bottom:16px}.study-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.study-nav a{color:var(--tone);background:var(--tint);border:1px solid var(--tone);border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:650}.study-seminar{border:1px solid var(--tone);border-radius:14px;overflow:hidden;margin-bottom:18px;background:white;scroll-margin-top:16px}.study-heading{padding:16px 20px;background:var(--tint);color:var(--tone)}.study-heading h3{margin:0;font-size:1.4rem}.study-item{padding:16px 20px}.study-item+.study-item{border-top:1px solid var(--line)}.study-question{font-weight:650;margin-bottom:8px}.study-answer{margin:0;padding:10px 14px 10px 30px;background:var(--tint);border-radius:8px;color:var(--tone);font-weight:600}.study-answer li+li{margin-top:5px}.study-answer.single{padding:10px 14px;list-style:none}.test-heading{font-size:1.9rem;margin:16px 0}</style>
+<main><header><h1 id="title" tabindex="-1">Карта фактологии</h1><p class="muted">1 семестр</p><label class="seminar-picker" for="seminar">Семинар<select id="seminar"><option value="1">1-й семинар</option><option value="2">2-й семинар · 1–2</option><option value="3">3-й семинар · 1–3</option><option value="4">4-й семинар · 1–4</option><option value="5">5-й семинар · 1–5</option><option value="6" selected>6-й семинар · 1–6</option></select></label></header><section id="study" class="study" aria-label="Вопросы и ответы по семинарам"></section><h2 class="test-heading" id="test-start">Проверьте себя</h2><div class="toolbar"><span id="progress" aria-live="polite"></span><div><a class="button" href="#results">К результатам</a> <button id="change">Другой вариант</button></div></div><div id="questions"></div><section id="results"><h2>Результаты</h2><div id="score" class="score" aria-live="polite"></div><ul id="review"></ul><button id="again">Другой вариант</button></section></main>
 <script>
 const rows=[
 [1,'эпохи','Средневизантийский период','Какими веками датируется средневизантийский период по карте?','IX–XII вв.|9–12','VIII–XI вв.','IX–XIII вв.','X–XII вв.'],
@@ -120,9 +120,26 @@ function card(parent,item,mode,shared=[]){
   notice.className='feedback '+(passed?'good':'bad');add(notice,'strong',passed?'Верно':'Неверно');add(notice,'p',(written?'Пример правильного ответа':'Правильный ответ')+' — '+item.answer);update();
  });
 }
+const seminarColors=[['#913c40','#fbefef'],['#855713','#faf3e3'],['#27654c','#eaf5ee'],['#2b5d86','#edf4fb'],['#704b8f','#f4eef9'],['#8e4a29','#fcf0e7']];
+function renderStudy(available){
+ const study=byId('study');study.replaceChildren();add(study,'h2','Вопросы и ответы');
+ const nav=add(study,'nav','','study-nav');nav.setAttribute('aria-label','Перейти к семинару');
+ for(let number=1;number<=selectedSeminar;number++){
+  const [tone,tint]=seminarColors[number-1];
+  const link=add(nav,'a','Семинар '+number);link.href='#study-seminar-'+number;link.style.setProperty('--tone',tone);link.style.setProperty('--tint',tint);
+  const section=add(study,'section','','study-seminar');section.id='study-seminar-'+number;section.style.setProperty('--tone',tone);section.style.setProperty('--tint',tint);
+  const heading=add(section,'div','','study-heading');add(heading,'h3','Семинар '+number);
+  available.filter(item=>item.seminar===number).forEach((item,index)=>{
+   const row=add(section,'div','','study-item');add(row,'p',(index+1)+'. '+item.question,'study-question');
+   const answers=add(row,'ul','','study-answer'+(item.parts.length===1?' single':''));item.parts.forEach(part=>add(answers,'li',part[0]));
+  });
+ }
+ add(study,'a','Перейти к тесту','button').href='#test-start';
+}
 function render(){
  list.replaceChildren();order=[];const cards=[];
  const available=bank.filter(item=>item.seminar<=selectedSeminar);
+ renderStudy(available);
  Object.keys(titles).forEach((group,i)=>{
   const items=available.filter(item=>item.group===group), phase=(variant+i)%3;
   if(!items.length)return;
